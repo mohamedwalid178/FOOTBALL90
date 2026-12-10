@@ -51,14 +51,14 @@ jobs:
           PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Fix MainActivity progress bug
+      - name: Fix MainActivity line 102
         run: |
           FILE=$(find "$PROJECT_DIR" -name MainActivity.kt -print -quit)
-          echo "Before fix:"
-          grep -n "progress" "$FILE" || true
-          sed -i 's/^\([[:space:]]*\)progress = done[[:space:]]*$/\1this.progress = done/' "$FILE"
-          echo "After fix:"
-          grep -n "progress" "$FILE" || true
+          echo "Before fix, lines 100-104:"
+          sed -n '100,104p' "$FILE"
+          sed -i '102s/progress = /this.progress = /' "$FILE"
+          echo "After fix, lines 100-104:"
+          sed -n '100,104p' "$FILE"
 
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" assembleDebug
