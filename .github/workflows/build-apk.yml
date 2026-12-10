@@ -1,4 +1,3 @@
-
 name: Build FOOTBALL 90 APK
 
 on:
@@ -51,6 +50,15 @@ jobs:
           unzip -q FOOTBALL90_Android_Project-1.zip -d project
           PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Fix MainActivity progress bug
+        run: |
+          FILE=$(find "$PROJECT_DIR" -name MainActivity.kt -print -quit)
+          echo "Before fix:"
+          grep -n "progress" "$FILE" || true
+          sed -i 's/^\([[:space:]]*\)progress = done[[:space:]]*$/\1this.progress = done/' "$FILE"
+          echo "After fix:"
+          grep -n "progress" "$FILE" || true
 
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" assembleDebug
