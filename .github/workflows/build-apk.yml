@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'FOOTBALL90_Android_Project.zip'
+      - 'FOOTBALL90_Android_Project-1.zip'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -32,6 +32,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+          packages: ''
 
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
